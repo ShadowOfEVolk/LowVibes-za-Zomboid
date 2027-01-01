@@ -1,0 +1,13 @@
+/build/
+/server/
+/steamcmd/
+/private/
+/data/
+*.jar
+*.zip
+*.class
+*.log
+*.jfr
+*.hprof
+*.db
+hs_err_pid*

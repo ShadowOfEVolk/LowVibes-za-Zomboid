@@ -1,0 +1,4 @@
+stack_filter,samples,sampled_weight_MiB,weight_pct
+all,7836,7403.1,100.0
+animation importer,2803,2158.3,29.2
+map workers,245,447.9,6.1

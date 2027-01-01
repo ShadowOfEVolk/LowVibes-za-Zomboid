@@ -1,0 +1,6 @@
+stack_filter,samples,sampled_weight_MiB,weight_pct
+all,6763,15914.5,100.0
+animation importer,2463,2135.8,13.4
+map workers,707,8957.4,56.3
+Voronoi,663,8138.1,51.1
+Voronoi on map workers,663,8138.1,51.1

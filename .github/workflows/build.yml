@@ -1,0 +1,46 @@
+name: Build LowVibes
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Install the dedicated server outside the checkout
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $steam = "$env:RUNNER_TEMP/steamcmd"
+          $server = "$env:RUNNER_TEMP/pz"
+          $zip = "$env:RUNNER_TEMP/steamcmd.zip"
+          Invoke-WebRequest https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip -OutFile $zip
+          Expand-Archive $zip -DestinationPath $steam
+          & "$steam/steamcmd.exe" +force_install_dir $server +login anonymous +app_update 380870 +quit
+          if ($LASTEXITCODE -ne 0) { throw "SteamCMD exited with $LASTEXITCODE" }
+      - name: Verify build, compile, test and package
+        shell: pwsh
+        run: |
+          ./Build.ps1 -GameJar "$env:RUNNER_TEMP/pz/java/projectzomboid.jar"
+          Push-Location "$env:RUNNER_TEMP/pz"
+          & "$env:GITHUB_WORKSPACE/build/LowVibes/Start-LowVibes.ps1" -Check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: LowVibes-za-Zomboid-42.23.0
+          path: build/LowVibes-za-Zomboid-42.23.0.zip
+          archive: false
+          if-no-files-found: error
