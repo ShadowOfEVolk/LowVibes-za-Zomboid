@@ -21,17 +21,20 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - name: Install the dedicated server outside the checkout
+      - name: Fetch only the dedicated server JAR and JRE from Steam
         shell: pwsh
         run: |
           $ProgressPreference = 'SilentlyContinue'
-          $steam = "$env:RUNNER_TEMP/steamcmd"
-          $server = "$env:RUNNER_TEMP/pz"
-          $zip = "$env:RUNNER_TEMP/steamcmd.zip"
-          Invoke-WebRequest https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip -OutFile $zip
-          Expand-Archive $zip -DestinationPath $steam
-          & "$steam/steamcmd.exe" +force_install_dir $server +login anonymous +app_update 380870 +quit
-          if ($LASTEXITCODE -ne 0) { throw "SteamCMD exited with $LASTEXITCODE" }
+          $tool = "$env:RUNNER_TEMP/depot"
+          $zip = "$env:RUNNER_TEMP/depot.zip"
+          Invoke-WebRequest https://github.com/SteamRE/DepotDownloader/releases/download/DepotDownloader_3.4.0/DepotDownloader-windows-x64.zip -OutFile $zip
+          if ((Get-FileHash $zip).Hash -ne '41c9e9f0df54b3ad02e67a11726756e5c73283bd7c2e1b04acfa5ae4c2ed3767') {
+            throw 'Unexpected DepotDownloader checksum'
+          }
+          Expand-Archive $zip -DestinationPath $tool
+          'regex:^java[\\/]projectzomboid\.jar$', 'regex:^jre64[\\/]' | Set-Content "$tool/files.txt" -Encoding ascii
+          & "$tool/DepotDownloader.exe" -app 380870 -dir "$env:RUNNER_TEMP/pz" -filelist "$tool/files.txt"
+          if ($LASTEXITCODE -ne 0) { throw "DepotDownloader exited with $LASTEXITCODE" }
       - name: Verify build, compile, test and package
         shell: pwsh
         run: |

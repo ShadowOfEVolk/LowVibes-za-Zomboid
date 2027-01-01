@@ -110,6 +110,6 @@ pwsh -NoProfile -File .\Build.ps1 -GameJar 'D:\PZServer\java\projectzomboid.jar'
 
 Скрипт проверяет JAR игры, загружает ASM 9.11.1 из Maven Central с проверкой SHA-256, собирает агент и запускает [тесты](tests/). В том числе проверяются конкурентное восстановление треков, лимит сетевого пула и побитовое совпадение 442 368 значений с независимо загруженным оригиналом. Результат — `build/LowVibes-za-Zomboid-42.23.0.zip`.
 
-[GitHub Actions](https://github.com/ShadowOfEVolk/LowVibes-za-Zomboid/actions/workflows/build.yml) собирает ZIP для `main`, тегов `v*`, pull requests и ручного запуска. CI получает выделенный сервер анонимно через SteamCMD вне репозитория. Если Valve обновит доступную сборку, проверка хеша остановит сборку до проверки совместимости. В артефакт не попадают файлы Project Zomboid.
+[GitHub Actions](https://github.com/ShadowOfEVolk/LowVibes-za-Zomboid/actions/workflows/build.yml) собирает ZIP для `main`, тегов `v*`, pull requests и ручного запуска. CI анонимно получает из Steam только серверный JAR и JRE через [DepotDownloader](https://github.com/SteamRE/DepotDownloader) вне репозитория. При обновлении игрового JAR проверка хеша остановит сборку до проверки совместимости. В артефакт не попадают файлы Project Zomboid.
 
 Неофициальный проект, не связан с The Indie Stone. [ASM](https://asm.ow2.io/) распространяется по [BSD-3-Clause](LICENSE-ASM.txt). Оформление блока WoofPlay — по примеру [ParaVibe](https://github.com/ShadowOfEVolk/ParaVibe).
