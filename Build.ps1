@@ -28,11 +28,11 @@ try {
         Invoke-WebRequest "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.11.1/$asm" -OutFile "build/$asm"
     }
     if ((Get-FileHash "build/$asm" -Algorithm SHA256).Hash -ne $asmHash) { throw 'Unexpected ASM checksum' }
-    Copy-Item "build/$asm", 'LICENSE-ASM.txt', 'Start-LowVibes.ps1', 'projectzomboid.sha256' $out
+    Copy-Item "build/$asm", 'LICENSE', 'third-party/ASM-LICENSE.txt', 'Start-LowVibes.ps1', 'projectzomboid.sha256' $out
     $sources = (Get-ChildItem src/pz/*.java).FullName
     $tests = (Get-ChildItem tests/*.java).FullName
     Run javac --release 25 '-proc:none' -cp "$out/$asm$sep$game" -d build/agent @sources
-    Run jar --create --file "$out/lowvibes.jar" --manifest manifest.mf -C build/agent pz
+    Run jar --create --file "$out/lowvibes.jar" --manifest manifest.mf -C build/agent pz LICENSE
     Run javac --release 25 '-proc:none' -cp "$out/lowvibes.jar$sep$game" -d build/tests @tests
     foreach ($check in 'TrackCheck', 'pz.CacheCheck', 'pz.VoronoiCheck') {
         Run java -ea "-javaagent:$out/lowvibes.jar" -cp "build/tests$sep$game" $check

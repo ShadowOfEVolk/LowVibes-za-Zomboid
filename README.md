@@ -112,4 +112,12 @@ pwsh -NoProfile -File .\Build.ps1 -GameJar 'D:\PZServer\java\projectzomboid.jar'
 
 [GitHub Actions](https://github.com/ShadowOfEVolk/LowVibes-za-Zomboid/actions/workflows/build.yml) собирает ZIP для `main`, тегов `v*`, pull requests и ручного запуска. CI анонимно получает из Steam только серверный JAR и JRE через [DepotDownloader](https://github.com/SteamRE/DepotDownloader) вне репозитория. При обновлении игрового JAR проверка хеша остановит сборку до проверки совместимости. В артефакт не попадают файлы Project Zomboid.
 
-Неофициальный проект, не связан с The Indie Stone. [ASM](https://asm.ow2.io/) распространяется по [BSD-3-Clause](LICENSE-ASM.txt). Оформление блока WoofPlay — по примеру [ParaVibe](https://github.com/ShadowOfEVolk/ParaVibe).
+## Лицензия и каталоги хостингов
+
+[Лицензия LowVibes za Zomboid 1.0](LICENSE) разрешает использовать и изменять патч. Публиковать оригинал и форки можно **только бесплатно**, с текстом лицензии, именем автора и видимой ссылкой на оригинал. Форки нужно отметить как неофициальные и описать изменения.
+
+- **Можно:** сдавать сервер в аренду и предлагать бесплатную установку мода в один клик. До установки покажите в карточке каталога атрибуцию, например:
+  > [LowVibes za Zomboid](https://github.com/ShadowOfEVolk/LowVibes-za-Zomboid) — автор **ShadowOfEVolk**. Установка бесплатна.
+- **Нельзя:** продавать мод, взимать доплату за установку из каталога или активацию, выдавать доступ только на более дорогом тарифе, включать мод в платный модпак.
+
+Неофициальный проект, не связан с The Indie Stone. [ASM](https://asm.ow2.io/) распространяется по [BSD-3-Clause](third-party/ASM-LICENSE.txt). Оформление блока WoofPlay — по примеру [ParaVibe](https://github.com/ShadowOfEVolk/ParaVibe).
